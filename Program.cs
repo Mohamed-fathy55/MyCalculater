@@ -7,25 +7,7 @@ namespace Calculator
 
         public void Main(string[] args)
         {
-
-            clsCalculaterScreen.Screen();
-
-           
-            int Mode = WriteIntegareNumber("Choose an operation: ");
-
-            clsCalculater calculater1 =new clsCalculater();
-
-            Console.WriteLine("\n\n");
-
-          
-            double Num1 = WriteDoubleNumber("enter Number 1: ");
-
-            double Num2 = WriteDoubleNumber("enter Number 2: ");
-
-            if (calculater1.Calculate(Num1, Num2, Mode))
-
-
-
+           calculater();
             Console.ReadKey();
         }
 
@@ -42,9 +24,22 @@ namespace Calculator
             return Num;
         }
 
-       /* public void calculater()
+       public void calculater()
         {
+          clsCalculaterScreen.Screen();
+        clsCalculater calculater1 =new clsCalculater();
+           
+          int Mode = WriteIntegareNumber("Choose an operation: ");
+           Console.WriteLine("\n\n");
 
-        }*/
+           
+            double Num1 = WriteDoubleNumber("enter Number 1: ");
+
+            double Num2 = WriteDoubleNumber("enter Number 2: ");
+
+            if (calculater1.Calculate(Num1, Num2, Mode))
+
+           
+        }
     }
 }
