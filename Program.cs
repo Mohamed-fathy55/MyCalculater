@@ -5,26 +5,26 @@ namespace Calculator
     internal class Program
     {
 
-        public void Main(string[] args)
+        public static void Main(string[] args)
         {
            calculater();
             Console.ReadKey();
         }
 
-        public double WriteDoubleNumber(string Message)
+        public static double WriteDoubleNumber(string Message)
         {
             Console.Write(Message);
             double Num = Convert.ToDouble(Console.ReadLine()); ;
             return Num;
         }
-        public int WriteIntegareNumber(string Message)
+        public static int WriteIntegareNumber(string Message)
         {
             Console.Write(Message);
             int Num = Convert.ToInt32(Console.ReadLine()); ;
             return Num;
         }
 
-       public void calculater()
+       public static void calculater()
         {
           clsCalculaterScreen.Screen();
         clsCalculater calculater1 =new clsCalculater();
@@ -38,6 +38,13 @@ namespace Calculator
             double Num2 = WriteDoubleNumber("enter Number 2: ");
 
             if (calculater1.Calculate(Num1, Num2, Mode))
+            {
+                return;
+            }
+            else
+            {
+                Console.WriteLine("the enter is not right ..");
+            }
 
            
         }
