@@ -5,23 +5,22 @@ namespace Calculator
     internal class Program
     {
 
-        static void Main(string[] args)
+        public void Main(string[] args)
         {
 
             clsCalculaterScreen.Screen();
 
-            Console.Write("Choose an operation: ");
-            int Mode = Convert.ToInt32(Console.ReadLine());
+           
+            int Mode = WriteIntegareNumber("Choose an operation: ");
 
             clsCalculater calculater1 =new clsCalculater();
+
             Console.WriteLine("\n\n");
 
-            Console.Write("enter Number 1: ");
-            double Num1 = Convert.ToDouble(Console.ReadLine());
+          
+            double Num1 = WriteDoubleNumber("enter Number 1: ");
 
-
-            Console.Write("enter Number 2: ");
-            double Num2 = Convert.ToDouble(Console.ReadLine());
+            double Num2 = WriteDoubleNumber("enter Number 2: ");
 
             if (calculater1.Calculate(Num1, Num2, Mode))
 
@@ -29,5 +28,23 @@ namespace Calculator
 
             Console.ReadKey();
         }
+
+        public double WriteDoubleNumber(string Message)
+        {
+            Console.Write(Message);
+            double Num = Convert.ToDouble(Console.ReadLine()); ;
+            return Num;
+        }
+        public int WriteIntegareNumber(string Message)
+        {
+            Console.Write(Message);
+            int Num = Convert.ToInt32(Console.ReadLine()); ;
+            return Num;
+        }
+
+       /* public void calculater()
+        {
+
+        }*/
     }
 }
