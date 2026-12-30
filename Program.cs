@@ -13,14 +13,27 @@ namespace Calculator
 
         public static double WriteDoubleNumber(string Message)
         {
+            double Num;
+
             Console.Write(Message);
-            double Num = Convert.ToDouble(Console.ReadLine()); ;
+
+            while (!double.TryParse(Console.ReadLine(), out Num))
+            {
+                Console.WriteLine("Invalid input! Please enter a valid number.");
+                Console.Write(Message);
+            }
+
             return Num;
         }
         public static int WriteIntegareNumber(string Message)
         {
-            Console.Write(Message);
-            int Num = Convert.ToInt32(Console.ReadLine()); ;
+            int Num = 0;
+           
+            do
+            {   Console.Write(Message);
+                Num = Convert.ToInt32(Console.ReadLine()); ;
+            } while (Num < 1 || Num > 4);
+             
             return Num;
         }
 
