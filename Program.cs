@@ -25,17 +25,30 @@ namespace Calculator
 
             return number;
         }
-        public static int WriteIntegareNumber(string Message)
+   public static int WriteIntegareNumber(string Message)
+    {
+       int Num;
+
+     do
         {
-            int number = 0;
-           
-            do
-            {   Console.Write(Message);
-                number = Convert.ToInt32(Console.ReadLine()); ;
-            } while (number < 1 || number > 4);
-             
-            return number;
-        }
+         Console.Write(Message);
+
+         if (!int.TryParse(Console.ReadLine(), out Num))
+         {
+            Console.WriteLine("Invalid input! Please enter a number.");
+            Num = 0;
+            continue;
+         }
+
+         if (Num < 1 || Num > 4)
+         {
+            Console.WriteLine("Please choose a number between 1 and 4.");
+         }
+  
+        } while (Num < 1 || Num > 4);
+
+         return Num;
+     }
 
        public static void calculater()
         {
