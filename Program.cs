@@ -65,14 +65,26 @@ namespace Calculator
 
             if (calculater1.Calculate(Num1, Num2, Mode))
             {
-                return;
+                Console.WriteLine("Do you want to use Calculator again? Y/N");
+
+                string anser = Console.ReadLine().ToUpper();
+
+                if (anser == "Y")
+                {
+                    Console.Clear();
+                    calculater();
+                }
+                else
+                {
+                    Console.WriteLine("Thank you for using Calculator!");
+                }
             }
             else
             {
-                Console.WriteLine("the enter is not right ..");
+                Console.WriteLine("The input is not right.");
             }
 
-           
+
         }
     }
 }
